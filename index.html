@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* BODY */
+body{
+  font-family:Poppins,sans-serif;
+  background:url('background.jpg') center/cover fixed;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* GATE */
+#gate{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+#gate h1{font-size:3.2rem;font-family:'Great Vibes',cursive}
+#gate h2{margin:15px 0;font-size:1.4rem}
+#gate button{
+  padding:15px 35px;
+  margin:10px;
+  border:none;
+  border-radius:30px;
+  font-size:1.1rem;
+  cursor:pointer;
+}
+.yes{background:#ff4d6d;color:#fff}
+.no{background:#ddd;color:#333;position:relative}
+
+/* SITE */
+#site{
+  display:none;
+  min-height:100vh;
+  flex-direction:column;
+}
+
+/* TABS */
+.tabs{
+  display:flex;
+  justify-content:center;
+  background:#ff4d6d;
+  flex-wrap:wrap;
+}
+.tabs button{
+  background:none;
+  border:none;
+  color:#fff;
+  padding:12px 18px;
+  font-size:1rem;
+  cursor:pointer;
+}
+.tabs button.active{
+  border-bottom:3px solid #fff;
+}
+
+/* CONTENT */
+.tab-content{
+  display:none;
+  padding:40px;
+  min-height:70vh;
+  background:rgba(0,0,0,.45);
+  flex-direction:column;
+  align-items:center;
+  gap:30px;
+  text-align:center;
+}
+.tab-content.active{
+  display:flex;
+}
+
+/* 💗 3D CARDS */
+.card3d{
+  padding:35px;
+  background:linear-gradient(145deg,#ff4d6d,#ff8fab);
+  color:white;
+  border-radius:22px;
+  box-shadow:
+    0 15px 35px rgba(255,77,109,.4),
+    0 5px 15px rgba(0,0,0,.2);
+  transition:all .5s cubic-bezier(.2,.8,.2,1);
+  max-width:500px;
+  transform-style:preserve-3d;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+}
+.card3d::before{
+  content:"";
+  position:absolute;
+  top:-100%;
+  left:-100%;
+  width:200%;
+  height:200%;
+  background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.4),transparent 70%);
+  transform:rotate(25deg);
+  transition:.7s;
+}
+.card3d:hover{
+  transform:rotateY(15deg) rotateX(10deg) scale(1.08);
+}
+.card3d:hover::before{
+  top:100%;
+  left:100%;
+}
+
+/* BOOK */
+.book{
+  width:560px;
+  height:680px;
+  margin:40px auto;
+  position:relative;
+  perspective:3000px;
+}
+.page{
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:22px;
+  overflow:hidden;
+  backface-visibility:hidden;
+  transform-style:preserve-3d;
+  box-shadow:0 25px 50px rgba(0,0,0,.5);
+}
+
+/* RIGHT PAPER */
+.page-right{
+  background:url('paper.jpg') center/cover;
+  padding:80px 50px;
+  color:#5a1b2d;
+  font-family:'Playfair Display',serif;
+  z-index:1;
+}
+
+/* LEFT PAGE */
+.page-left{
+  z-index:2;
+  transform-origin:left;
+  transition:transform 1.2s ease;
+}
+.page-left img{width:100%;height:100%;object-fit:cover}
+
+/* COVER */
+.cover{
+  z-index:3;
+  transform-origin:left;
+  transition:transform 1.2s ease;
+}
+.cover img{width:100%;height:100%;object-fit:cover}
+.tap{
+  position:absolute;
+  bottom:20px;
+  width:100%;
+  text-align:center;
+  font-weight:bold;
+}
+
+/* FLIP */
+.book.open .cover{transform:rotateY(-180deg)}
+.book.open .page-left{transform:rotateY(-180deg)}
+
+/* FLOATING HEARTS */
+.hearts span{
+  position:fixed;
+  bottom:-20px;
+  animation:floatUp 6s linear forwards;
+}
+@keyframes floatUp{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-100vh);opacity:0}
+}
+
+/* MOBILE */
+@media(max-width:600px){
+  .book{width:85vw;height:120vw}
+  .page-right{padding:30px 20px}
+}
+
+audio{display:none}
+</style>
+</head>
+
+<body>
+
+<div id="gate">
+  <h1>Amanda 💕</h1>
+  <h2>Will you be my Valentine?</h2>
+  <button class="yes" onclick="acceptLove()">Yes 💖</button>
+  <button class="no" id="noBtn">No 🙈</button>
+</div>
+
+<div id="site">
+
+  <div class="tabs">
+    <button class="active" onclick="openTab(0)">Home</button>
+    <button onclick="openTab(1)">About Her</button>
+    <button onclick="openTab(2)">Love Notes</button>
+    <button onclick="openTab(3)">Message Me</button>
+  </div>
+
+  <div class="tab-content active">
+    <div class="card3d">
+      <h2>Welcome ❤️</h2>
+      <p>I’m glad you said yes.</p>
+    </div>
+  </div>
+
+  <div class="tab-content">
+    <div class="card3d">
+      <h2>About You 🌸</h2>
+      <p>You’re kind, beautiful, and special.</p>
+    </div>
+    <div class="card3d"><p>You don’t just make me happy — you make me better.</p></div>
+    <div class="card3d"><p>I crave your presence more than anything.</p></div>
+  </div>
+
+  <div class="tab-content">
+    <h2>Love Notes 💌</h2>
+    <div class="book" onclick="this.classList.toggle('open')">
+      <div class="page page-right">
+        <h3>Dear Amanda ❤️</h3>
+        <p>Every thought of you makes my heart smile.</p>
+        <p>No distance, no time, no space in this world can separate us or silence what my heart feels for you.</p>
+        <p>It may be weird and you may not feel the same way but I think about you all the time.</p>
+        <p>I just want you to know that all the promises we've made with each other will be fufilled no matter what.</p>
+        <p>                                                       </p>
+        <p>                                                        </p>
+        <p>In all you do just know that I am rooting for you.</p>
+        <div class="sign">— Miracle ❤️</div>
+      </div>
+      <div class="page page-left"><img src="card-left.jpg"></div>
+      <div class="page cover"><img src="card-cover.jpg"><div class="tap">Tap to open 💕</div></div>
+    </div>
+  </div>
+
+  <div class="tab-content">
+    <div class="card3d">
+      <h2>Message Me 💖</h2>
+      <p>Text me when you’re done I know you'll be smiling❤️</p>
+    </div>
+  </div>
+
+</div>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="hearts"></div>
+
+<script>
+const noBtn=document.getElementById('noBtn');
+noBtn.onmouseover=()=>{noBtn.style.left=Math.random()*80+'vw';noBtn.style.top=Math.random()*80+'vh';};
+
+function acceptLove(){
+  music.play();
+  gate.style.display='none';
+  site.style.display='flex';
+}
+
+function openTab(i){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-content')[i].classList.add('active');
+  document.querySelectorAll('.tabs button')[i].classList.add('active');
+}
+
+setInterval(()=>{
+  const h=document.createElement("span");
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  document.querySelector(".hearts").appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
